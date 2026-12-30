@@ -1,0 +1,1 @@
+ALTER TABLE `issue_articles` ADD `summary_source_url` text DEFAULT '' NOT NULL;

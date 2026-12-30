@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1790834227648,
+      "tag": "0000_misty_bedlam",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1790916498820,
+      "tag": "0001_fine_wild_pack",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796711505833,
+      "tag": "0002_google_news_collection",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796780581742,
+      "tag": "0003_google_news_query_refresh",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796964873882,
+      "tag": "0004_article_summary_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796967562292,
+      "tag": "0005_shared_article_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798524990426,
+      "tag": "0006_news_collection",
+      "breakpoints": true
+    }
+  ]
+}
