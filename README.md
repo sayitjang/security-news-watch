@@ -27,43 +27,40 @@
 
 ## 로컬 실행
 
-Node.js **22.13 이상**과 npm이 필요합니다. 아래 명령은 프로젝트 폴더에서 실행합니다.
+Node.js **22.13 이상**과 npm이 필요합니다. 현재 버전은 터미널에서 `node --version`과 `npm --version`으로 확인할 수 있습니다. ZIP으로 받으면 Git이나 GitHub 계정 없이 실행할 수 있습니다.
 
-1. 잠금 파일 기준으로 설치하고 로컬 Worker를 빌드합니다.
+1. **ZIP 다운로드.** [공개 저장소](https://github.com/sayitjang/security-news-watch)에서 초록색 **Code** 버튼을 누르고 **Download ZIP**을 선택합니다.
+2. **압축 풀기.** 내려받은 `security-news-watch-main.zip`의 압축을 풉니다. Windows에서는 파일을 우클릭하고 **모두 압축 풀기**를, macOS에서는 파일을 더블클릭합니다. 압축을 푼 뒤 `package.json`이 보이는 `security-news-watch-main` 폴더를 엽니다.
+3. **프로젝트 폴더에서 터미널 열기.** Windows 탐색기 주소창에 `powershell`을 입력하고 Enter를 누릅니다. macOS나 Linux에서는 터미널에서 `cd`로 해당 폴더에 이동합니다. 아래 명령은 모두 이 폴더에서 실행합니다.
+4. **설치 및 빌드.** 명령을 한 줄씩 실행하고, 설치가 끝나면 빌드를 실행합니다.
 
    ```sh
    npm run install:ci
    npm run build
    ```
 
-2. 로컬 D1 데이터베이스에 마이그레이션을 적용합니다. 이 명령은 적용되지 않은 마이그레이션만 실행합니다.
+5. **로컬 DB 초기화.** 빌드가 끝나면 아래 명령으로 로컬 D1 데이터베이스에 필요한 테이블을 만듭니다. 확인 메시지가 나오면 적용을 선택합니다. 다시 실행해도 아직 적용하지 않은 마이그레이션만 적용합니다.
 
    ```sh
    npm run db:migrate:local
    ```
 
-3. [.env.example](.env.example)을 복사해 프로젝트 루트에 `.env.local`을 만듭니다. 복사 명령은 사용하는 셸에 맞게 골라 실행합니다.
-
-   ```powershell
-   Copy-Item .env.example .env.local
-   ```
-
-   ```sh
-   cp .env.example .env.local
-   ```
-
-   | 변수 | 용도 |
-   | --- | --- |
-   | `NEWS_SETTINGS_OWNER_EMAIL` | 로컬 관리자 기능을 사용할 때 예시 값 `seedy@sites.test`를 사용합니다. 로컬 개발 서버의 모의 로그인 계정입니다. |
-   | `GEMINI_API_KEY` | 기사 상세의 한국어 요약에 사용하는 Google AI Studio 키입니다. RSS 수집과 조회만 할 경우 비워 두면 됩니다. |
-
-4. 개발 서버를 시작하고 [http://127.0.0.1:5173](http://127.0.0.1:5173)을 엽니다.
+6. **실행.** 개발 서버를 시작한 뒤 터미널에 표시된 로컬 주소를 브라우저에서 엽니다. 기본 주소는 [http://127.0.0.1:5173](http://127.0.0.1:5173)입니다.
 
    ```sh
    npm run dev -- --host 127.0.0.1
    ```
 
-   처음 열면 자동 수집이 시작됩니다. 수동으로 확인하려면 `관리자 로그인 → 수집 설정 → 지금 수집`을 사용합니다. 로컬 로그인은 별도의 ChatGPT 계정 로그인 없이 동작합니다.
+   화면을 처음 열면 RSS 수집이 자동으로 시작됩니다. 뉴스가 표시될 때까지 잠시 기다려 주세요. 실행 중에는 터미널을 열어 두고, 종료할 때는 `Ctrl+C`를 누릅니다.
+
+### 선택 설정
+
+뉴스 수집과 조회에는 API 키가 필요 없습니다. 관리자 기능이나 AI 요약을 사용하려면 [.env.example](.env.example)을 같은 폴더에 `.env.local`로 복사합니다. 개발 서버가 실행 중이면 설정을 저장한 뒤 서버를 다시 시작합니다.
+
+| 변수 | 용도 |
+| --- | --- |
+| `NEWS_SETTINGS_OWNER_EMAIL` | 로컬 관리자 기능에는 예시 값 `seedy@sites.test`를 사용합니다. 화면의 **관리자 로그인 → 수집 설정 → 지금 수집**에서 직접 수집할 수 있습니다. 로컬 로그인에는 ChatGPT 계정이 필요 없습니다. |
+| `GEMINI_API_KEY` | AI 요약을 쓰려면 본인의 Google AI Studio API 키를 입력합니다. |
 
 ## 자동 테스트
 
