@@ -73,7 +73,9 @@ npm test
 ## 수집과 배포
 
 - 브라우저는 서버에 저장된 기사 목록을 먼저 표시합니다. 수집이 필요한 시점에는 서버에서 새 작업을 시작하고, 결과가 저장되면 화면이 목록과 마지막 수집 시각을 갱신합니다.
-- 화면을 닫은 동안에도 수집하려면 배포 환경에서 예약 작업을 별도로 연결해야 합니다. 이 프로젝트의 ChatGPT Sites 배포는 매시간 사이트의 `collect_rss_news` 작업을 호출하도록 구성할 수 있습니다. 로컬 실행으로 예약 작업이 생성되지는 않습니다.
+- 운영 사이트는 Cloudflare Worker의 Cron Trigger `10 * * * *`(UTC 기준 매시 10분, 한국 시간도 매시 10분)로 주기적 수집을 시작합니다. Worker는 사이트의 `GET /api/news?watch=1`을 호출하고, 서버는 수집 시점이 되었을 때 저장 작업을 시작합니다. Worker가 `GET /api/news`의 `checkedAt`과 기사 수를 확인합니다. 동시에 들어온 요청은 서버의 수집 잠금으로 중복 저장을 막습니다. 로컬 실행만으로 이 외부 예약 작업이 생성되지는 않습니다.
+- 2027-01-01 첫 예약 실행에서는 Worker의 `scheduled` 로그에 저장 완료가 기록됐고, 저장 목록에서도 같은 `checkedAt`과 기사 310건을 확인했습니다. 기존 시간별 GPT `collect_rss_news` 예약 작업은 일시중지했습니다. 운영 상태는 Cloudflare Worker의 예약 실행 로그와 사이트의 `/api/news` 응답에서 `checkedAt`, `articles` 길이를 대조해 확인할 수 있습니다.
+- Worker 코드는 Cloudflare에서 별도로 배포되어 있으며 이 저장소에는 포함되지 않습니다. 현재 수집 경로에는 API 키가 필요하지 않습니다. 관리자 인증 정보나 AI 요약용 키가 필요한 배포에서는 Cloudflare 또는 호스팅 환경의 비밀 변수로만 관리하고, 코드·문서·로그에 실제 값을 넣지 마세요.
 - 새 ChatGPT Sites 프로젝트에 배포할 때는 [호스팅 설정](.openai/hosting.json)의 `YOUR_SITES_PROJECT_ID`를 새 프로젝트 ID로 교체하고, 관리자 이메일과 선택 사항인 Gemini 키를 호스팅 환경에 설정합니다. 운영 관리자 로그인은 Sites가 검증한 사용자 정보에 의존합니다. 독립 호스팅에 사용할 때는 관리자 인증을 해당 환경에 맞게 연동해야 합니다.
 - 현재 수집 출처는 [lib/news-feeds.ts](lib/news-feeds.ts), DB 변경 이력은 [drizzle/](drizzle/)에 있습니다.
 
